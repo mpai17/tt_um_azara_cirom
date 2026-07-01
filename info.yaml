@@ -14,9 +14,7 @@ project:
   top_module:  "tt_um_azara_cirom"
 
   source_files:
-    - "tt_um_azara_cirom.v"
-    - "cirom_tt_ctrl.v"
-    - "cirom_tt_afe.v"
+    - "project.v"
 
 pinout:
   ui[0]: "row_addr[0]"
