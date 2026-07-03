@@ -18,8 +18,8 @@ The analog front end (the array + 2 sense-amp bands) is a hardened custom GDS; t
 3. Watch `uio_out`: `busy` (bit 4) asserts, then `result_valid` (bit 3) with `result_byte` (bits 2:1) indexing each of the 4 output bytes on `uo_out`, and `done` (bit 5) at the end.
 4. Reconstruct the row's 16 ternary weights from `{neg_hit, pos_hit}` across the 4 bytes.
 
-Apply `VREF` ~= VDD/2 (0.9 V) on `ua[0]` if not using the on-die reference; `ua[1]`/`ua[2]` can be scoped to observe the column-0 bitline discharge.
+`VREF` is REQUIRED: apply ~VDD/2 (0.9 V) on `ua[0]` (there is no on-die reference; the sense amps compare every bitline against this pin). `ua[1]`/`ua[2]` can be scoped to observe the column-0 bitline discharge. Note the probe wiring adds ~30-40 fF to column 0's bitlines, so column 0 discharges more slowly than columns 1-15: characterize the sense margin on column 0 (worst case) and treat columns 1-15 as the clean reference behavior.
 
 ## External hardware
 
-None required. An analog source on `ua[0]` (VREF) and a scope on `ua[1]`/`ua[2]` are useful for characterizing the sense margin, but the read works with `ua[0]` tied to a mid-rail reference.
+A mid-rail voltage source (or a simple resistive divider) on `ua[0]` for `VREF` -- required for reads. A scope on `ua[1]`/`ua[2]` is optional, for characterizing the bitline discharge and sense margin.
