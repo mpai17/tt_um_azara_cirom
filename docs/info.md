@@ -7,9 +7,9 @@ sections.
 
 Azara CiROM is a mask-programmed **ternary compute-in-ROM** read demonstrator. Ternary weights (+1 / -1 / 0) are baked into a 64x32 1T NOR array: a cell places a discharge transistor on a column's `BLP` line for +1, on its `BLN` line for -1, or on neither for 0. The baked pattern is the seeded sparse `test0` matrix (500/513/1035 cells of +1/-1/0); the expected value of every row is the corresponding line of `weights/test0.wmat` in the Azara repo (one character per cell, columns 0..15 of each line are the sensed ones).
 
-To read a row, the digital controller runs a **single-strobe, fully parallel** cycle (mirroring the signed-off Azara chip, no mux): precharge all bitlines high, assert the one-hot wordline so the programmed cells discharge their bitlines, then pulse one shared strobe. A single-ended StrongARM sense amp on each of the 16 columns' `BLP`/`BLN` lines compares the bitline against a shared `VREF` (~VDD/2): `BLP` discharged => +1, `BLN` discharged => -1, neither => 0. All 32 hits latch at once and stream out as bytes on `uo_out`.
+To read a row, the digital controller runs a **single-strobe, fully parallel** cycle: precharge all bitlines high, assert the one-hot wordline so the programmed cells discharge their bitlines, then pulse one shared strobe. A single-ended StrongARM sense amp on each of the 16 columns' `BLP`/`BLN` lines compares the bitline against a shared `VREF` (~VDD/2): `BLP` discharged => +1, `BLN` discharged => -1, neither => 0. All 32 hits latch at once and stream out as bytes on `uo_out`.
 
-The analog front end (the array + 2 sense-amp bands) is a hardened custom GDS; the read controller is standard digital logic. `ua[0]` supplies/probes `VREF`; `ua[1]`/`ua[2]` probe the column-0 `BLP`/`BLN` bitlines.
+The analog front end (the array + 2 sense-amp bands) is a hardened custom GDS; the read controller is standard digital logic. `ua[0]` supplies `VREF` (required for reads, ~VDD/2); `ua[1]`/`ua[2]` probe the column-0 `BLP`/`BLN` bitlines.
 
 ## How to test
 

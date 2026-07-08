@@ -8,7 +8,7 @@ project:
   clock_hz:     20000000
 
   tiles: "1x2"
-  analog_pins:  3        # ua0=VREF override/probe, ua1=BLP probe, ua2=BLN probe
+  analog_pins:  3        # ua0=VREF (required, ~VDD/2), ua1=BLP probe, ua2=BLN probe
   uses_vapwr:   false
 
   top_module:  "tt_um_azara_cirom"
@@ -44,7 +44,7 @@ pinout:
   uio[6]: ""
   uio[7]: ""
 
-  ua[0]: "VREF override/probe"
+  ua[0]: "VREF input (required, ~VDD/2)"
   ua[1]: "BLP probe"
   ua[2]: "BLN probe"
   ua[3]: ""
