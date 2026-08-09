@@ -34,7 +34,7 @@ MACRO tt_um_azara_cirom
     END
   END rst_n
   PIN ua[0]
-    DIRECTION INPUT ;
+    DIRECTION INOUT ;
     USE SIGNAL ;
     ANTENNAGATEAREA 512.000000 ;
     PORT
@@ -43,7 +43,7 @@ MACRO tt_um_azara_cirom
     END
   END ua[0]
   PIN ua[1]
-    DIRECTION INPUT ;
+    DIRECTION INOUT ;
     USE SIGNAL ;
     ANTENNAGATEAREA 16.000000 ;
     ANTENNADIFFAREA 1.995200 ;
@@ -53,7 +53,7 @@ MACRO tt_um_azara_cirom
     END
   END ua[1]
   PIN ua[2]
-    DIRECTION INPUT ;
+    DIRECTION INOUT ;
     USE SIGNAL ;
     ANTENNAGATEAREA 16.000000 ;
     ANTENNADIFFAREA 3.456800 ;
@@ -63,7 +63,7 @@ MACRO tt_um_azara_cirom
     END
   END ua[2]
   PIN ua[3]
-    DIRECTION INPUT ;
+    DIRECTION INOUT ;
     USE SIGNAL ;
     PORT
       LAYER met4 ;
@@ -71,7 +71,7 @@ MACRO tt_um_azara_cirom
     END
   END ua[3]
   PIN ua[4]
-    DIRECTION INPUT ;
+    DIRECTION INOUT ;
     USE SIGNAL ;
     PORT
       LAYER met4 ;
@@ -79,7 +79,7 @@ MACRO tt_um_azara_cirom
     END
   END ua[4]
   PIN ua[5]
-    DIRECTION INPUT ;
+    DIRECTION INOUT ;
     USE SIGNAL ;
     PORT
       LAYER met4 ;
@@ -87,7 +87,7 @@ MACRO tt_um_azara_cirom
     END
   END ua[5]
   PIN ua[6]
-    DIRECTION INPUT ;
+    DIRECTION INOUT ;
     USE SIGNAL ;
     PORT
       LAYER met4 ;
@@ -95,7 +95,7 @@ MACRO tt_um_azara_cirom
     END
   END ua[6]
   PIN ua[7]
-    DIRECTION INPUT ;
+    DIRECTION INOUT ;
     USE SIGNAL ;
     PORT
       LAYER met4 ;
